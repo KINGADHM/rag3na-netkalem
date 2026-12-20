@@ -92,8 +92,13 @@
     color:var(--amber-bright); margin:0; padding-inline-start:18px; position:relative; max-width:44ch;
   }
   .note::before{content:"✦"; position:absolute; inset-inline-start:-4px; top:2px; font-size:13px; color:var(--amber); font-style:normal}
-  .sig{font-family:"Aref Ruqaa",serif; font-size:24px; color:var(--ink); margin-top:22px; display:none}
-  .sig.show{display:block}
+  /* مكان كلمة أدهم: مساحة فاضية وهادية، هيكتبها هو بنفسه */
+  .sig-slot{display:none; margin-top:30px; max-width:340px}
+  .sig-slot.show{display:block}
+  .sig-space{display:block; height:38px; border-bottom:1px dashed rgba(233,178,107,.42); position:relative}
+  .sig-space::after{content:"✦"; position:absolute; inset-inline-end:0; bottom:6px; font-size:11px; color:rgba(233,178,107,.6)}
+  .sig-note{margin:9px 0 0; font-size:12.5px; color:var(--ink-faint); letter-spacing:.2px}
+  .sig{font-family:"Aref Ruqaa",serif; font-size:24px; color:var(--ink); margin:8px 0 0}
   .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
   .btn{
     min-height:48px; padding:10px 22px; border-radius:999px; font:inherit; font-size:15px; font-weight:600;
@@ -274,6 +279,7 @@
     .note{margin-inline:auto; padding-inline-start:0}
     .note::before{position:static; display:block; margin-bottom:6px}
     .actions,.hint{justify-content:center}
+    .sig-slot{margin-inline:auto}
     #wave{display:none}
     .knob{width:42px;height:42px}
     .console{padding:14px 14px 12px; border-radius:18px}
@@ -332,7 +338,12 @@
       <p class="body-text rise" id="bodyText"></p>
       <p class="note rise" id="note"></p>
       <div class="rise">
-        <p class="sig" id="sig">— أدهم</p>
+        <!-- مكان توقيع أدهم الشخصي: الكلمة نفسها هيكتبها هو، ما اتكتبتش عنه -->
+        <div class="sig-slot" id="sigSlot">
+          <span class="sig-space" aria-hidden="true"></span>
+          <p class="sig-note">مكان كلمتي ليكي — هكتبها أنا</p>
+          <p class="sig">— أدهم</p>
+        </div>
         <div class="actions" id="actions"></div>
         <p class="hint" id="hint"></p>
       </div>
@@ -429,15 +440,15 @@
   var SCENES=[
     { no:"✦", chap:"قبل ما نبدأ",
       title:'استنّي… <span class="glow">الصوت ده</span> أنا عارفه',
-      body:'في محطات كتير أوي في الدنيا، وأصوات بتعدّي وتتنسي على طول. بس في <b>صوت واحد</b>، أول ما يرجع… تعرفه من قبل حتى ما يقول هو مين.',
-      note:'الصفحة دي مش لأي حد. دي اتعملت للصوت ده بس.',
+      body:'محطات كتير بتعدّي وتتنسي. بس في <b>صوت واحد</b>، أول ما يرجع… تعرفه قبل ما يقول هو مين.',
+      note:'الصفحة دي اتعملت للصوت ده بس.',
       freq:87.5, signal:" بندوّر على الإشارة…", dur:20000, static:.62, thread:.5, dash:"2 13", beads:0,
       glowHer:.45, glowHim:.5, zoom:1.09, wave:.9, noteHz:329.63,
       filter:"saturate(.72) brightness(.9) contrast(1.05)",
       pts:[A,[128,512],[188,472],[248,542],[308,492],[368,568],[425,512],[482,588],[540,528],[598,598],[655,545],[700,578],B] },
     { no:"١", chap:"الفصل الأول — كنّا أصحاب",
       title:'كنّا على <span class="glow">نفس الموجة</span>',
-      body:'الكلام كان بييجي لوحده، من غير ترتيب ومن غير مجهود. حكايات صغيرة، هزار في نص اليوم، وكلام يطول وإحنا <b>مش حاسين بالوقت</b> خالص.',
+      body:'الكلام كان بييجي لوحده، من غير ترتيب ولا مجهود. حكايات صغيرة وهزار في نص اليوم، والوقت يطول وإحنا <b>مش حاسين بيه</b>.',
       note:'في ناس وجودهم بيبقى عادي جداً… لحد ما يغيبوا.',
       freq:92.7, signal:"إشارة صافية", dur:18000, static:.08, thread:1, dash:"", beads:.9,
       glowHer:.9, glowHim:.85, zoom:1.045, wave:.55, noteHz:392.00,
@@ -445,8 +456,8 @@
       pts:[A,[130,398],[192,348],[258,312],[326,290],[395,280],[462,282],[528,296],[590,324],[646,366],[692,420],[722,476],B] },
     { no:"٢", chap:"الفصل التاني — قعدة السطح",
       title:'كلنا… <span class="glow">فوق السطح</span>',
-      body:'لو سألتيني عن موقف واحد مميز، يمكن ما أعرفش أختار. اللي فاكره بجد هو <b>القعدة نفسها</b>: الصحاب كلهم متجمعين فوق السطح، والهوا حوالينا، والكلام والضحك رايحين جايين كأن الليلة مش ناوية تخلص.',
-      note:'يمكن عشان كده اللوحة دي أسطح… في حاجات بتفضل ساكنة فينا، حتى لو نسينا تفاصيلها.',
+      body:'لو سألتيني عن موقف واحد مميز، يمكن ما أعرفش أختار. اللي فاكره بجد هو <b>القعدة نفسها</b>: الصحاب كلهم فوق السطح، والهوا حوالينا، والضحك رايح جاي كأن الليلة مش ناوية تخلص.',
+      note:'يمكن عشان كده اللوحة دي أسطح.',
       freq:92.7, signal:"أصوات كتير… وكلها معروفة", dur:18000, static:.04, thread:1, dash:"", beads:.55,
       bulbs:1, gather:1, ty:-2.6,
       glowHer:.5, glowHim:.5, zoom:1.14, wave:.68, noteHz:440.00,
@@ -454,7 +465,7 @@
       pts:[A,[116,548],[172,624],[240,680],[310,714],[368,732],[420,736],[478,728],[540,706],[606,668],[668,612],[712,562],B] },
     { no:"٣", chap:"الفصل التالت — وبعدين",
       title:'الإشارة <span class="glow">بعدت</span>',
-      body:'ما حصلش مشهد كبير، ولا باب اتقفل بصوت عالي. الدنيا بس خدت كل واحد في سكة، والمسافة كبرت <b>واحدة واحدة</b>، والوشوشة غطّت على الكلام.',
+      body:'ما كانش في مشهد كبير، ولا باب اتقفل بصوت عالي. الدنيا خدت كل واحد في سكة، والمسافة كبرت <b>واحدة واحدة</b>.',
       note:'أصعب بُعد هو اللي بييجي بالهدوء ده.',
       freq:98.4, signal:"وشوشة… وبُعد", dur:18000, static:.9, thread:.32, dash:"3 16", beads:0,
       glowHer:.18, glowHim:.3, zoom:1.0, wave:1, noteHz:293.66,
@@ -462,7 +473,7 @@
       pts:[A,[128,528],[190,592],[258,642],[328,676],[398,694],[466,698],[532,686],[594,660],[650,620],[694,582],[722,552],B] },
     { no:"٤", chap:"الفصل الرابع — الدنيا لفّت",
       title:'لفّة كاملة… <span class="glow">ولسه فاكر</span>',
-      body:'سنين عدّت، وحاجات كتير اتغيّرت فيّا وفي الدنيا حواليا. بس الغريب إن في أصوات مهما بعدت، ما بتتحولش لذكريات قديمة. بتفضل… <b>معروفة</b>.',
+      body:'سنين عدّت، وحاجات كتير اتغيّرت. بس في ناس مهما بعدوا، ما بيبقوش ذكريات قديمة. بيفضلوا… <b>معروفين</b>.',
       note:'في فرق كبير بين اللي بننساه، واللي بنسكت عنه.',
       freq:103.9, signal:"بعيد… بس لسه موجود", dur:18000, static:.52, thread:.62, dash:"", beads:.35,
       glowHer:.35, glowHim:.45, zoom:1.06, wave:.75, noteHz:349.23,
@@ -470,7 +481,7 @@
       pts:[A,[140,420],[222,378],[308,342],[388,312],[458,306],[500,356],[486,424],[424,462],[368,430],[402,352],[600,408],B] },
     { no:"٥", chap:"الفصل الخامس — فجأة",
       title:'<span class="glow">رجع الصوت</span>',
-      body:'أول كلام كان عادي جداً على فكرة. سلام وكلمتين وخلاص. بس إحساسه ما كانش عادي خالص — زي ما تكون محطة قفلت من زمان، <b>وقررت تفتح تاني لوحدها</b>.',
+      body:'أول كلام كان عادي: سلام وكلمتين وخلاص. بس إحساسه ما كانش عادي — زي محطة قفلت من زمان، <b>وقررت تفتح تاني لوحدها</b>.',
       note:'وفضلت مبتسم بعدها شوية حلوين، مش هكدب عليكي.',
       freq:95.6, signal:"الإشارة بترجع…", dur:18000, static:.26, thread:.9, dash:"", beads:.8,
       glowHer:.75, glowHim:.8, zoom:1.075, wave:.6, noteHz:440.00,
@@ -478,19 +489,19 @@
       pts:[A,[132,392],[196,366],[262,300],[330,322],[398,262],[466,288],[532,238],[594,286],[648,330],[694,402],[724,472],B] },
     { no:"٦", chap:"الفصل السادس — دلوقتي",
       title:'<span class="glow">رجعنا نتكلم</span>',
-      body:'ومش لازم الكلام يبقى كبير ولا مهم. مش قعدة سطح، ولا الصحاب كلهم متجمعين زي زمان — بس كفاية إنه رجع. كفاية إن في آخر اليوم بقى في صوت أعرفه، و<b>شباك منوّر</b> على الناحية التانية من الدنيا.',
-      note:'الحاجة الحلوة دي كانت تستاهل صفحة تتعمل لها مخصوص.',
+      body:'مش قعدة سطح، ولا الصحاب كلهم متجمعين زي زمان. بس كفاية إن الكلام رجع، وإن في آخر اليوم بقى في <b>شباك منوّر</b> على الناحية التانية.',
+      note:'في حاجات حلوة بترجع من غير دوشة.',
       freq:92.7, signal:"نفس المحطة… زي زمان", dur:18000, static:.06, thread:1, dash:"", beads:1,
       glowHer:1, glowHim:.95, zoom:1.05, wave:.5, noteHz:523.25,
       filter:"saturate(1.16) brightness(1.08)",
       pts:[A,[130,382],[194,322],[262,278],[332,250],[402,238],[470,240],[536,258],[596,292],[650,342],[694,408],[724,472],B] },
-    { no:"✦", chap:"آخر حاجة… وأهم حاجة",
-      title:'<span class="glow">مفيش استعجال</span>',
-      body:'الصفحة دي مش طالبة منك رد، ولا قرار، ولا أي حاجة خالص. هي بس بتقولك: <b>أنا مبسوط إنك موجودة</b>، وإن الموجة لسه شغالة… وقت ما تحبي تتكلمي، هتلاقيني سامع.',
-      note:'خدي وقتك كله. أنا مش مستعجل على حاجة.',
+    { no:"✦", chap:"آخر حاجة",
+      title:'<span class="glow">خدي وقتك</span>',
+      body:'مفيش حاجة مطلوبة منك هنا. أنا بس <b>مبسوط إنك موجودة</b>، وإن الموجة لسه شغالة.',
+      note:'وقت ما تحبي، المحطة مفتوحة.',
       freq:92.7, signal:"المحطة مفتوحة، على مهلك", dur:0, static:0, thread:1, dash:"", beads:1,
-      glowHer:1, glowHim:1, zoom:1.02, wave:.38, noteHz:587.33,
-      filter:"saturate(1.2) brightness(1.12)",
+      glowHer:1, glowHim:1, zoom:1.02, wave:.3, noteHz:587.33,
+      filter:"saturate(1.14) brightness(1.06)",
       pts:[A,[128,356],[192,282],[262,224],[336,188],[410,172],[482,174],[550,196],[610,238],[660,300],[700,386],[726,464],B] }
   ];
   /* normalise every thread to 13 points so it can morph */
@@ -509,7 +520,9 @@
   var curPts=SCENES[0].pts.map(function(p){return p.slice()}), fromPts=null, toPts=null, morphT0=0;
   var curFreq=SCENES[0].freq, fromFreq=curFreq, toFreq=curFreq, freqT0=0;
   var waveAmp=SCENES[0].wave, staticAmt=SCENES[0].static, beadAmt=0, bulbAmt=0, bulbTarget=0;
-  var starsLeft=0;
+  var starsLeft=0, starBtn=null;
+  /* أول نجمة فوق عقدة النور بالظبط، والباقي بيتناثر على مهله في السما */
+  var STAR_SPOTS=[[402,104],[268,166],[548,146],[176,94],[642,218],[338,238],[474,262],[212,292],[592,322],[118,212],[702,108],[402,190]];
   var introActive=false;   /* while the threads are telling it, the chapters wait */
 
   /* dots */
@@ -650,6 +663,7 @@
     var MOTIFS=[[3,2,1],[1,2,3],[4,3,2,3],[2,1,0,1],[3,4,3],[1,3,4,3],[2,3,1]];
     function motifLoop(){
       if(ambience!==amb) return;
+      if(introActive){ amb.timers.push(setTimeout(motifLoop,1800)); return; }  /* الدخلة لها نغماتها بس */
       var m=MOTIFS[amb.motif%MOTIFS.length]; amb.motif++;
       var t=actx.currentTime+.05;
       m.forEach(function(n,i){ pluck(SCALE[n], i===0?.05:.038, t+i*.78); });
@@ -677,13 +691,47 @@
       ps.setAttribute("aria-pressed", String(soundOn));
     }
   }
+  /* الدخلة أهدى من الحكاية: الصوت بينزل تحت الخيوط، ويرجع لما تفتح الصفحة */
+  function setSoundLevel(){
+    if(!actx || !soundOn) return;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(introActive?.46:.9, actx.currentTime, .9);
+  }
+  /* الانقطاع: نغمة واطية بتنزل وتسكت، مع همسة خيط بيقطع — من غير ما تفزعها */
+  function snapTone(){
+    if(!soundOn || !actx) return;
+    var t=actx.currentTime;
+    var osc=actx.createOscillator(), g=actx.createGain();
+    osc.type="sine";
+    osc.frequency.setValueAtTime(196.00,t);
+    osc.frequency.exponentialRampToValueAtTime(130.81,t+1.5);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(.055,t+.04);
+    g.gain.exponentialRampToValueAtTime(.0001,t+2.6);
+    osc.connect(g); g.connect(master); g.connect(echoIn);
+    osc.start(t); osc.stop(t+2.8);
+    var len=actx.sampleRate*.4, buf=actx.createBuffer(1,len,actx.sampleRate), d=buf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+    var src=actx.createBufferSource(); src.buffer=buf;
+    var lp=actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=1100;
+    var ng=actx.createGain(); ng.gain.value=.02;
+    src.connect(lp); lp.connect(ng); ng.connect(master);
+    src.start(t);
+  }
+  /* الرجوع: نفس النغمة اللي وقف عندها، بتطلع وتكمل دافية — عكس الانقطاع بالظبط */
+  function returnTone(){
+    if(!soundOn || !actx) return;
+    var t=actx.currentTime;
+    [174.61,349.23,440.00,523.25,659.25].forEach(function(hz,n){
+      pluck(hz, n===0?.045:.06, t+n*.19);
+    });
+  }
   function toggleSound(){
     soundOn=!soundOn;
     if(soundOn){
       ensureAudio();
       if(actx.state==="suspended") actx.resume();
-      master.gain.cancelScheduledValues(actx.currentTime);
-      master.gain.setTargetAtTime(.9, actx.currentTime, 1.1);   /* fades in, never jumps */
+      setSoundLevel();   /* fades in, never jumps — وأهدى لو لسه في الدخلة */
       startAmbience();
       pluck(440,.055);
     }else if(actx){
@@ -720,10 +768,10 @@
     $("note").textContent=s.note;
     $("countNow").textContent=AR[idx];
     $("signalWord").textContent=s.signal.trim();
-    $("sig").classList.toggle("show", idx===SCENES.length-1);
+    $("sigSlot").classList.toggle("show", idx===SCENES.length-1);
 
     var actions=$("actions"), hint=$("hint");
-    actions.innerHTML=""; hint.innerHTML=""; introSoundBtn=null;
+    actions.innerHTML=""; hint.innerHTML=""; introSoundBtn=null; starBtn=null;
     if(idx===0){
       introSoundBtn=document.createElement("button");
       introSoundBtn.type="button"; introSoundBtn.className="btn btn-gold";
@@ -737,12 +785,25 @@
       hint.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg> صوت هادي على قد الليلة، لو حبيتي — وسيبي الحكاية تمشي على مهلها، أو قلّبي بإيدك من تحت';
     }
     if(idx===SCENES.length-1){
+      /* مشاركة صغيرة اختيارية، وإعادة — وبس. مفيش طلب رد ولا أي حاجة تانية */
+      starBtn=document.createElement("button");
+      starBtn.type="button"; starBtn.className="btn btn-gold";
+      starBtn.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.5 6.2 6.7.5-5.1 4.4 1.6 6.5L12 16.7l-5.7 3.4 1.6-6.5L2.8 9.2l6.7-.5z"/></svg><span>'+(starsLeft?"سيبي نجمة كمان":"سيبي نجمة")+'</span>';
+      starBtn.addEventListener("click",function(){
+        var spot=STAR_SPOTS[starsLeft] || [120+Math.random()*560, 80+Math.random()*280];
+        var r=arch.getBoundingClientRect();
+        if(r.top<0 || r.bottom>window.innerHeight){
+          arch.scrollIntoView({behavior:reduced?"auto":"smooth", block:"center"});
+          setTimeout(function(){ leaveStar(spot[0],spot[1]); }, reduced?0:480);
+        }else leaveStar(spot[0],spot[1]);
+      });
+      actions.appendChild(starBtn);
       var again=document.createElement("button");
-      again.type="button"; again.className="btn btn-gold";
+      again.type="button"; again.className="btn btn-ghost";
       again.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg> اسمعيها من الأول';
       again.addEventListener("click",function(){ paused=reduced; paintPause(); go(0); startPrologue(); });
       actions.appendChild(again);
-      hint.textContent="ولو حبيتي تسيبي أثر صغير… السما اللي في اللوحة مستنياكي";
+      hint.textContent="أو دوسي على السما نفسها، في المكان اللي يعجبك";
     }
 
     copy.classList.remove("in"); void copy.offsetWidth; copy.classList.add("in");
@@ -796,6 +857,9 @@
     var r=arch.getBoundingClientRect();
     var x=(e.clientX-r.left)/r.width*800, y=(e.clientY-r.top)/r.height*1000;
     if(y>640) y=640-Math.random()*60;              /* stars belong in the sky */
+    leaveStar(x,y);
+  });
+  function leaveStar(x,y){
     var g=document.createElementNS(NS,"g");
     var s=9+Math.random()*9;
     g.innerHTML=
@@ -814,7 +878,8 @@
                                    starsLeft+" نجمة… خلاص، دي بقت مجرّة باسمك";
     c.classList.add("show");
     pluck(PENTA[starsLeft%PENTA.length],.075);
-  });
+    if(starBtn) starBtn.querySelector("span").textContent="سيبي نجمة كمان";
+  }
 
   /* ---------- static, waveform, pulse, clock ---------- */
   var sctx=$("staticCv").getContext("2d"), lastStatic=0;
@@ -929,9 +994,13 @@
      ===================================================================== */
   var proEl=$("prologue"), proCv=$("threadCanvas"), pc=proCv.getContext("2d"), proBar=$("proBar");
   var PRO_END=26.8, proStart=0, proRunning=false, proT=0, proNow=0, PG={}, proCueAt=0;
+  /* لكل لحظة صوتها: لقا، قعدة، انقطاع واطي، هو يستنى، هي ترد، ورجوع دافي */
   var PRO_CUES=[
-    [5.8,[440,523.25]],[7.8,[659.25,783.99]],[11.9,[146.83]],
-    [17.2,[349.23]],[19.8,[440]],[21.9,[440,523.25,659.25]],[23.6,[587.33,783.99]]
+    [5.8,"notes",[440,523.25]],[7.8,"notes",[659.25,783.99]],
+    [11.9,"snap"],
+    [18.9,"notes",[349.23]],          /* مدّ خيطه ووقف… وبيستنى */
+    [19.8,"notes",[440.00]],          /* وهي ردّت على مهلها */
+    [21.9,"return"],[23.8,"notes",[587.33,783.99]]
   ];
   function proClamp(v){ return Math.max(0,Math.min(1,v)); }
   function proSmooth(a,b,x){ var k=proClamp((x-a)/(b-a)); return k*k*(3-2*k); }
@@ -1207,8 +1276,11 @@
     proBar.style.width=Math.min(100,proT/25.3*100)+"%";
     if(proT>25.3) proEl.style.opacity=String(Math.max(0,1-(proT-25.3)/1.5));
     while(proCueAt<PRO_CUES.length && proT>=PRO_CUES[proCueAt][0]){
-      var notes=PRO_CUES[proCueAt][1]; proCueAt++;
-      if(soundOn && actx) notes.forEach(function(hz,n){ pluck(hz,n?.045:.065,actx.currentTime+n*.22); });
+      var cue=PRO_CUES[proCueAt]; proCueAt++;
+      if(!soundOn || !actx) continue;
+      if(cue[1]==="snap") snapTone();
+      else if(cue[1]==="return") returnTone();
+      else cue[2].forEach(function(hz,n){ pluck(hz,n?.04:.058,actx.currentTime+n*.24); });
     }
     requestAnimationFrame(proFrame);
   }
@@ -1217,14 +1289,14 @@
     if(reduced){ proEl.style.display="none"; introActive=false; return; }
     proResize();
     proEl.style.display="block"; proEl.classList.remove("done"); proEl.style.opacity="1";
-    introActive=true; proCueAt=0; proT=0; proBar.style.width="0%";
+    introActive=true; proCueAt=0; proT=0; proBar.style.width="0%"; setSoundLevel();
     proStart=performance.now(); proNow=proStart;
     proGeom(0); proDraw(0);
     if(!proRunning){ proRunning=true; requestAnimationFrame(proFrame); }
   }
   function endPrologue(){
     if(!introActive && !proRunning) return;
-    proRunning=false; introActive=false;
+    proRunning=false; introActive=false; setSoundLevel();
     proEl.classList.add("done"); proEl.style.opacity="0";
     elapsedBefore=0; startedAt=performance.now();   /* her twenty seconds start now, in full */
     setTimeout(function(){ if(!introActive) proEl.style.display="none"; },800);
