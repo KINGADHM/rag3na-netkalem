@@ -575,7 +575,7 @@
 
   /* ---------- صوت الليلة: a quiet rooftop, only ever if she asks for it ----------
      Warm slow chords under everything, a breath of rooftop wind, and now and
-     then a few plucked notes with a long tail — kept low enough to read over. */
+     then a few plucked notes with a long tail — clearly there, still soft enough to read over. */
   var actx=null, soundOn=false, master=null, echoIn=null, ambience=null, introSoundBtn=null;
 
   function ensureAudio(){
@@ -583,7 +583,7 @@
     actx=new (window.AudioContext||window.webkitAudioContext)();
     master=actx.createGain(); master.gain.value=0;
     var comp=actx.createDynamicsCompressor();
-    comp.threshold.value=-24; comp.ratio.value=4; comp.attack.value=.01; comp.release.value=.4;
+    comp.threshold.value=-14; comp.knee.value=18; comp.ratio.value=3; comp.attack.value=.01; comp.release.value=.4;
     master.connect(comp); comp.connect(actx.destination);
     /* a soft room for the plucked notes to ring in */
     echoIn=actx.createGain();
@@ -598,11 +598,11 @@
   function pluck(hz, vol, when){
     if(!soundOn || !actx) return;
     var t=when||actx.currentTime;
-    [ [hz,1],[hz*2,.24],[hz*3,.06] ].forEach(function(o){
+    [ [hz,1],[hz*2,.32],[hz*3,.09] ].forEach(function(o){
       var osc=actx.createOscillator(), g=actx.createGain();
       osc.type="sine"; osc.frequency.value=o[0];
       g.gain.setValueAtTime(0,t);
-      g.gain.linearRampToValueAtTime((vol||.06)*o[1], t+.018);
+      g.gain.linearRampToValueAtTime((vol||.15)*o[1], t+.018);
       g.gain.exponentialRampToValueAtTime(.0001, t+3.2);
       osc.connect(g); g.connect(master); g.connect(echoIn);
       osc.start(t); osc.stop(t+3.4);
@@ -617,10 +617,10 @@
   ];
   function playChord(freqs){
     var t=actx.currentTime;
-    var lp=actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=850; lp.Q.value=.3;
+    var lp=actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=1250; lp.Q.value=.3;
     lp.connect(master);
     freqs.forEach(function(f,i){
-      [ ["sine",0, i===0?.034:.017], ["triangle",5,.006] ].forEach(function(o){
+      [ ["sine",0, i===0?.10:.058], ["triangle",5,.02] ].forEach(function(o){
         var osc=actx.createOscillator(), g=actx.createGain();
         osc.type=o[0]; osc.frequency.value=f; osc.detune.value=o[1];
         g.gain.setValueAtTime(0,t);
@@ -636,14 +636,14 @@
   function startAmbience(){
     stopAmbience(true);
     var amb=ambience={timers:[], nodes:[], chord:0, motif:0};
-    /* هوا السطح — filtered noise, swelling and settling, barely there */
+    /* هوا السطح — filtered noise, swelling and settling underneath */
     var len=actx.sampleRate*3, buf=actx.createBuffer(1,len,actx.sampleRate), d=buf.getChannelData(0);
     for(var i=0;i<len;i++) d[i]=Math.random()*2-1;
     var src=actx.createBufferSource(); src.buffer=buf; src.loop=true;
-    var bp=actx.createBiquadFilter(); bp.type="lowpass"; bp.frequency.value=500; bp.Q.value=.4;
-    var wg=actx.createGain(); wg.gain.value=.07;
+    var bp=actx.createBiquadFilter(); bp.type="lowpass"; bp.frequency.value=620; bp.Q.value=.4;
+    var wg=actx.createGain(); wg.gain.value=.15;
     var lfo=actx.createOscillator(); lfo.frequency.value=.07;      /* one slow breath */
-    var lfoG=actx.createGain(); lfoG.gain.value=.034;
+    var lfoG=actx.createGain(); lfoG.gain.value=.058;
     var lfoF=actx.createGain(); lfoF.gain.value=170;
     lfo.connect(lfoG); lfoG.connect(wg.gain);
     lfo.connect(lfoF); lfoF.connect(bp.frequency);
@@ -666,7 +666,7 @@
       if(introActive){ amb.timers.push(setTimeout(motifLoop,1800)); return; }  /* الدخلة لها نغماتها بس */
       var m=MOTIFS[amb.motif%MOTIFS.length]; amb.motif++;
       var t=actx.currentTime+.05;
-      m.forEach(function(n,i){ pluck(SCALE[n], i===0?.05:.038, t+i*.78); });
+      m.forEach(function(n,i){ pluck(SCALE[n], i===0?.15:.115, t+i*.78); });
       amb.timers.push(setTimeout(motifLoop, 8200+Math.random()*5200));
     }
     amb.timers.push(setTimeout(motifLoop, 2400));
@@ -695,7 +695,7 @@
   function setSoundLevel(){
     if(!actx || !soundOn) return;
     master.gain.cancelScheduledValues(actx.currentTime);
-    master.gain.setTargetAtTime(introActive?.46:.9, actx.currentTime, .9);
+    master.gain.setTargetAtTime(introActive?.74:1, actx.currentTime, .9);
   }
   /* الانقطاع: نغمة واطية بتنزل وتسكت، مع همسة خيط بيقطع — من غير ما تفزعها */
   function snapTone(){
@@ -706,7 +706,7 @@
     osc.frequency.setValueAtTime(196.00,t);
     osc.frequency.exponentialRampToValueAtTime(130.81,t+1.5);
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(.055,t+.04);
+    g.gain.linearRampToValueAtTime(.15,t+.04);
     g.gain.exponentialRampToValueAtTime(.0001,t+2.6);
     osc.connect(g); g.connect(master); g.connect(echoIn);
     osc.start(t); osc.stop(t+2.8);
@@ -714,7 +714,7 @@
     for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
     var src=actx.createBufferSource(); src.buffer=buf;
     var lp=actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=1100;
-    var ng=actx.createGain(); ng.gain.value=.02;
+    var ng=actx.createGain(); ng.gain.value=.055;
     src.connect(lp); lp.connect(ng); ng.connect(master);
     src.start(t);
   }
@@ -723,7 +723,7 @@
     if(!soundOn || !actx) return;
     var t=actx.currentTime;
     [174.61,349.23,440.00,523.25,659.25].forEach(function(hz,n){
-      pluck(hz, n===0?.045:.06, t+n*.19);
+      pluck(hz, n===0?.10:.14, t+n*.19);
     });
   }
   function toggleSound(){
@@ -733,7 +733,7 @@
       if(actx.state==="suspended") actx.resume();
       setSoundLevel();   /* fades in, never jumps — وأهدى لو لسه في الدخلة */
       startAmbience();
-      pluck(440,.055);
+      pluck(440,.14);
     }else if(actx){
       master.gain.cancelScheduledValues(actx.currentTime);
       master.gain.setTargetAtTime(0, actx.currentTime, .3);
@@ -833,7 +833,7 @@
     });
     $("prevBtn").disabled = idx===0;
     $("nextBtn").disabled = idx===SCENES.length-1;
-    pluck(s.noteHz,.07);
+    pluck(s.noteHz,.17);
   }
   $("nextBtn").addEventListener("click",function(){ go(idx+1); });
   $("prevBtn").addEventListener("click",function(){ go(idx-1); });
@@ -877,7 +877,7 @@
                     starsLeft<12 ? starsLeft+" نجمة! كده اللوحة بقت بتاعتنا إحنا الاتنين" :
                                    starsLeft+" نجمة… خلاص، دي بقت مجرّة باسمك";
     c.classList.add("show");
-    pluck(PENTA[starsLeft%PENTA.length],.075);
+    pluck(PENTA[starsLeft%PENTA.length],.18);
     if(starBtn) starBtn.querySelector("span").textContent="سيبي نجمة كمان";
   }
 
@@ -1280,7 +1280,7 @@
       if(!soundOn || !actx) continue;
       if(cue[1]==="snap") snapTone();
       else if(cue[1]==="return") returnTone();
-      else cue[2].forEach(function(hz,n){ pluck(hz,n?.04:.058,actx.currentTime+n*.24); });
+      else cue[2].forEach(function(hz,n){ pluck(hz,n?.11:.15,actx.currentTime+n*.24); });
     }
     requestAnimationFrame(proFrame);
   }
