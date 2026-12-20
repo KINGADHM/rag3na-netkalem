@@ -75,7 +75,8 @@
   /* ---------- main stage ---------- */
   .stage{flex:1; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:clamp(28px,5vw,72px); align-items:center; padding:6px 0 20px}
 
-  .copy{max-width:560px}
+  .copy{max-width:560px; transition:opacity .24s ease, transform .24s ease}
+  .copy.leaving{opacity:0; transform:translateY(-10px)}
   .chapter{display:flex; align-items:center; gap:14px; color:var(--amber); font-size:14px; font-weight:500; margin-bottom:18px}
   .chapter::after{content:""; height:1px; width:74px; background:linear-gradient(270deg,var(--line),transparent)}
   .chapter .no{font-family:"Amiri",serif; font-size:18px; color:var(--teal)}
@@ -111,15 +112,15 @@
   .hint{margin-top:20px; font-size:13.5px; color:var(--ink-faint); display:flex; align-items:center; gap:8px}
   .hint svg{width:15px;height:15px;flex:none;opacity:.8}
 
-  .copy .rise{opacity:0; transform:translateY(16px)}
-  .copy.in .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-  .copy.in .rise:nth-child(1){animation-delay:.05s}
-  .copy.in .rise:nth-child(2){animation-delay:.18s}
-  .copy.in .rise:nth-child(3){animation-delay:.34s}
-  .copy.in .rise:nth-child(4){animation-delay:.52s}
-  .copy.in .rise:nth-child(5){animation-delay:.68s}
-  .copy.in .rise:nth-child(6){animation-delay:.8s}
-  @keyframes rise{to{opacity:1; transform:none}}
+  .copy .rise{opacity:0; transform:translateY(18px); filter:blur(5px)}
+  .copy.in .rise{animation:rise 1.15s cubic-bezier(.22,1,.36,1) forwards}
+  .copy.in .rise:nth-child(1){animation-delay:.02s}
+  .copy.in .rise:nth-child(2){animation-delay:.13s}
+  .copy.in .rise:nth-child(3){animation-delay:.27s}
+  .copy.in .rise:nth-child(4){animation-delay:.43s}
+  .copy.in .rise:nth-child(5){animation-delay:.57s}
+  .copy.in .rise:nth-child(6){animation-delay:.69s}
+  @keyframes rise{to{opacity:1; transform:none; filter:blur(0)}}
 
   /* ---------- the painted arch ---------- */
   .arch-shell{position:relative; justify-self:center}
@@ -129,8 +130,10 @@
   }
   .arch-shell::after{
     content:""; position:absolute; inset:-13px; border-radius:999px 999px 26px 26px; pointer-events:none;
-    background:radial-gradient(60% 40% at 50% 0%, rgba(233,178,107,.14), transparent 70%);
+    background:radial-gradient(60% 40% at 50% 0%, rgba(233,178,107,.16), transparent 70%);
+    animation:archBreath 7s ease-in-out infinite alternate;
   }
+  @keyframes archBreath{from{opacity:.55}to{opacity:1}}
   .arch{
     position:relative; width:min(452px, 42vw); aspect-ratio:4/5; overflow:hidden;
     border-radius:999px 999px 20px 20px;
@@ -138,14 +141,16 @@
     box-shadow:0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 6px rgba(10,10,28,.9), inset 0 0 80px rgba(5,6,20,.55);
     background:#10163a;
   }
-  .scene-inner{position:absolute; inset:0; transition:transform 2.2s cubic-bezier(.25,.7,.25,1); will-change:transform}
-  .scene-inner img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:filter 2s ease; display:block}
-  .win-glow{position:absolute; border-radius:50%; pointer-events:none; transition:opacity 1.8s ease; mix-blend-mode:screen}
+  .scene-inner{position:absolute; inset:0; will-change:transform}
+  .scene-inner img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:filter 2.4s cubic-bezier(.22,1,.36,1); display:block}
+  .win-glow{position:absolute; border-radius:50%; pointer-events:none; mix-blend-mode:screen; will-change:opacity}
   .win-her {left:-4%;  top:36%; width:30%; height:24%; background:radial-gradient(closest-side, rgba(255,183,92,.95), rgba(255,150,60,.35) 55%, transparent 75%)}
   .win-him {right:-5%; top:42%; width:30%; height:24%; background:radial-gradient(closest-side, rgba(140,230,210,.85), rgba(90,190,190,.3) 55%, transparent 75%)}
   #threadSvg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
-  #gatherGlow{transition:opacity 2s ease; mix-blend-mode:screen}
-  #staticCv{position:absolute; inset:0; width:100%; height:100%; mix-blend-mode:screen; pointer-events:none; transition:opacity 1.4s ease; image-rendering:pixelated}
+  #gatherGlow{mix-blend-mode:screen}
+  #thread,#threadHalo{transition:opacity 1.7s ease}
+  #airCv{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; mix-blend-mode:screen}
+  #staticCv{position:absolute; inset:0; width:100%; height:100%; mix-blend-mode:screen; pointer-events:none; image-rendering:pixelated}
   .arch .vignette{position:absolute; inset:0; pointer-events:none; box-shadow:inset 0 0 90px 18px rgba(6,7,22,.55); border-radius:inherit}
   .arch.tappable{cursor:pointer}
   .sky-hint{
@@ -171,7 +176,7 @@
     padding:16px 22px 14px;
   }
   .timer{position:absolute; top:-1px; inset-inline:22px; height:2px; background:rgba(233,178,107,.14); border-radius:2px; overflow:hidden}
-  .timer i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--teal),var(--amber-bright)); box-shadow:0 0 10px rgba(233,178,107,.8)}
+  .timer i{display:block; height:100%; width:100%; transform:scaleX(0); transform-origin:right center; will-change:transform; background:linear-gradient(90deg,var(--teal),var(--amber-bright)); box-shadow:0 0 10px rgba(233,178,107,.8)}
   .console-row{display:flex; align-items:center; gap:22px}
   .knob{
     width:54px;height:54px;border-radius:50%;flex:none; position:relative;
@@ -180,7 +185,7 @@
     box-shadow:0 6px 14px rgba(0,0,0,.6), inset 0 1px 2px rgba(255,220,170,.5), inset 0 -6px 10px rgba(0,0,0,.55);
   }
   .knob::after{content:""; position:absolute; left:50%; top:6px; width:3px; height:13px; margin-left:-1.5px; border-radius:3px; background:var(--amber-bright); box-shadow:0 0 6px rgba(255,215,154,.9)}
-  .knob.spin{transition:transform 1.5s cubic-bezier(.3,.8,.3,1)}
+  .knob.spin{transition:transform 1.9s cubic-bezier(.22,1,.36,1)}
   .dial-wrap{flex:1; min-width:0}
   .dial-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:2px}
   .freq{font-family:"Amiri",serif; font-size:15px; color:var(--ink-faint)}
@@ -199,7 +204,7 @@
     position:absolute; top:0; bottom:14px; width:2px; margin-left:-1px; border-radius:2px;
     background:linear-gradient(180deg,var(--amber-bright),#e07a4e);
     box-shadow:0 0 12px 2px rgba(255,190,110,.75);
-    transition:left 1.6s cubic-bezier(.35,.85,.3,1);
+    transition:left 1.9s cubic-bezier(.22,1,.36,1);
   }
   .needle::before{content:""; position:absolute; top:-3px; left:50%; transform:translateX(-50%); border:5px solid transparent; border-top-color:var(--amber-bright)}
   .home-mark{position:absolute; top:24px; width:7px;height:7px; margin-left:-3.5px; transform:rotate(45deg); background:var(--teal); box-shadow:0 0 9px rgba(127,212,196,.95)}
@@ -227,10 +232,11 @@
   .dots button{
     width:33px;height:44px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center; padding:0;
   }
-  .dots button i{display:block; width:8px;height:8px;border-radius:50%; background:rgba(240,225,200,.25); transition:.35s}
+  .dots button i{display:block; width:8px;height:8px;border-radius:50%; background:rgba(240,225,200,.25); transition:all .55s cubic-bezier(.22,1,.36,1)}
   .dots button.done i{background:rgba(233,178,107,.65)}
   .dots button.on i{width:26px; border-radius:99px; background:linear-gradient(90deg,var(--amber),var(--amber-bright)); box-shadow:0 0 12px rgba(233,178,107,.8)}
 
+  .btn:active,.nav-btn:active:not(:disabled),.pause-btn:active,.pro-btn:active{transform:scale(.97)}
   footer{text-align:center; padding:16px 10px 2px; font-family:"Amiri",serif; font-style:italic; font-size:15.5px; color:var(--ink-faint)}
 
   /* ---------- الدخلة: خيوط النور تحكي الحكاية كلها، من غير كلمة واحدة ---------- */
@@ -253,7 +259,7 @@
   }
   @keyframes proIn{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
   .pro-progress{width:min(220px,44vw); height:2px; border-radius:2px; background:rgba(233,178,107,.16); overflow:hidden}
-  .pro-progress i{display:block; height:100%; width:0%; border-radius:2px;
+  .pro-progress i{display:block; height:100%; width:100%; transform:scaleX(0); transform-origin:right center; will-change:transform; border-radius:2px;
     background:linear-gradient(90deg,var(--teal),var(--amber-bright)); box-shadow:0 0 10px rgba(255,205,140,.9)}
   .pro-controls{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
   .pro-btn{
@@ -292,7 +298,9 @@
     .pause-btn{margin-inline-end:4px}
   }
   @media (prefers-reduced-motion:reduce){
-    .copy .rise{opacity:1; transform:none; animation:none !important}
+    .copy{transition:none}
+    .copy .rise{opacity:1; transform:none; filter:none; animation:none !important}
+    .arch-shell::after{animation:none}
     .scene-inner,.needle,.knob.spin{transition:none}
     .station .dot{animation:none}
   }
@@ -356,6 +364,7 @@
                alt="لوحة ليلية لأسطح القاهرة: شباكان منوّران على سطحين بعيدين، واحد دافئ وواحد جنبه راديو قديم، وبينهما سما مليانة نجوم وهلال" />
           <div class="win-glow win-her" id="glowHer"></div>
           <div class="win-glow win-him" id="glowHim"></div>
+          <canvas id="airCv" width="800" height="1000" aria-hidden="true"></canvas>
           <svg id="threadSvg" viewBox="0 0 800 1000" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="threadGrad" x1="0" y1="0" x2="1" y2="0">
@@ -371,6 +380,15 @@
                 <stop offset=".55" stop-color="#e98d4e" stop-opacity=".32"/>
                 <stop offset="1" stop-color="#e98d4e" stop-opacity="0"/>
               </radialGradient>
+              <radialGradient id="pulseGlow">
+                <stop offset="0" stop-color="#ffd79a" stop-opacity=".95"/>
+                <stop offset=".45" stop-color="#ffd79a" stop-opacity=".34"/>
+                <stop offset="1" stop-color="#ffd79a" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="bulbGlow0"><stop offset="0" stop-color="#ffd79a" stop-opacity=".9"/><stop offset=".45" stop-color="#ffd79a" stop-opacity=".32"/><stop offset="1" stop-color="#ffd79a" stop-opacity="0"/></radialGradient>
+              <radialGradient id="bulbGlow1"><stop offset="0" stop-color="#ffb35c" stop-opacity=".9"/><stop offset=".45" stop-color="#ffb35c" stop-opacity=".32"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+              <radialGradient id="bulbGlow2"><stop offset="0" stop-color="#a9e8da" stop-opacity=".9"/><stop offset=".45" stop-color="#a9e8da" stop-opacity=".32"/><stop offset="1" stop-color="#a9e8da" stop-opacity="0"/></radialGradient>
+              <radialGradient id="bulbGlow3"><stop offset="0" stop-color="#eeb09c" stop-opacity=".9"/><stop offset=".45" stop-color="#eeb09c" stop-opacity=".32"/><stop offset="1" stop-color="#eeb09c" stop-opacity="0"/></radialGradient>
             </defs>
             <g id="leftStars"></g>
             <ellipse id="gatherGlow" cx="410" cy="778" rx="196" ry="72" fill="url(#gatherGrad)" opacity="0"/>
@@ -378,7 +396,7 @@
             <path id="thread" fill="none" stroke="url(#threadGrad)" stroke-width="3" stroke-linecap="round"/>
             <g id="bulbs"></g>
             <g id="beads"></g>
-            <circle id="pulseHalo" r="16" fill="#ffd79a" opacity=".35" filter="url(#soft)"/>
+            <circle id="pulseHalo" r="21" fill="url(#pulseGlow)" opacity=".35"/>
             <circle id="pulse" r="5.5" fill="#fff3da"/>
             <circle id="endHer" cx="72" cy="462" r="7" fill="#ffcf8f"/>
             <circle id="endHim" cx="738" cy="528" r="7" fill="#a9e8da"/>
@@ -519,7 +537,15 @@
   var idx=0, paused=reduced, startedAt=performance.now(), elapsedBefore=0;
   var curPts=SCENES[0].pts.map(function(p){return p.slice()}), fromPts=null, toPts=null, morphT0=0;
   var curFreq=SCENES[0].freq, fromFreq=curFreq, toFreq=curFreq, freqT0=0;
-  var waveAmp=SCENES[0].wave, staticAmt=SCENES[0].static, beadAmt=0, bulbAmt=0, bulbTarget=0;
+  var waveAmp=SCENES[0].wave, waveTarget=waveAmp;
+  var staticAmt=SCENES[0].static, staticTarget=staticAmt;
+  var beadAmt=0, beadTarget=SCENES[0].beads, bulbAmt=0, bulbTarget=0;
+  var threadAmt=SCENES[0].thread, threadTarget=threadAmt;
+  var curZoom=SCENES[0].zoom, zoomTarget=curZoom, curTy=0, tyTarget=0;
+  var glowHerCur=SCENES[0].glowHer, glowHerTarget=glowHerCur;
+  var glowHimCur=SCENES[0].glowHim, glowHimTarget=glowHimCur;
+  var gatherCur=0, gatherTarget=0;
+  var glowHerEl=$("glowHer"), glowHimEl=$("glowHim"), gatherEl=$("gatherGlow"), staticEl=$("staticCv");
   var starsLeft=0, starBtn=null;
   /* أول نجمة فوق عقدة النور بالظبط، والباقي بيتناثر على مهله في السما */
   var STAR_SPOTS=[[402,104],[268,166],[548,146],[176,94],[642,218],[338,238],[474,262],[212,292],[592,322],[118,212],[702,108],[402,190]];
@@ -541,7 +567,7 @@
     var c=document.createElementNS(NS,"circle");
     c.setAttribute("r", i%2? 4.4 : 6);
     c.setAttribute("fill", i%2? "#a9e8da" : "#ffd79a");
-    beadsG.appendChild(c); beadEls.push({el:c,t:t,ph:i*1.7});
+    beadsG.appendChild(c); beadEls.push({el:c,t:t,ph:i*1.7,dir:i%2?-1:1,r0:i%2?4.4:6});
   });
 
   /* فرع نور: little lamps that hang from the thread only over the rooftop */
@@ -551,7 +577,7 @@
     var wire=document.createElementNS(NS,"line");
     wire.setAttribute("stroke","rgba(255,224,178,.6)"); wire.setAttribute("stroke-width","1.3");
     var haloC=document.createElementNS(NS,"circle");
-    haloC.setAttribute("r","17"); haloC.setAttribute("fill",col); haloC.setAttribute("filter","url(#soft)");
+    haloC.setAttribute("r","21"); haloC.setAttribute("fill","url(#bulbGlow"+(bi%4)+")");
     var lamp=document.createElementNS(NS,"circle");
     lamp.setAttribute("r", bi%2? "4.2":"5.2"); lamp.setAttribute("fill",col);
     var core=document.createElementNS(NS,"circle");
@@ -756,7 +782,20 @@
     paused=!paused; paintPause();
   });
 
+  var sceneTimer=null, pendingIdx=null, sceneShown=false, sceneDirty=true;
   function go(i){
+    i=Math.max(0,Math.min(SCENES.length-1,i));
+    if(reduced || !sceneShown || introActive){ applyScene(i); return; }
+    if(pendingIdx===i || (pendingIdx===null && i===idx)) return;
+    pendingIdx=i;
+    copy.classList.add("leaving");          /* الكلام القديم يهدى ويختفي قبل ما الجديد يطلع */
+    clearTimeout(sceneTimer);
+    sceneTimer=setTimeout(function(){
+      sceneTimer=null; var p=pendingIdx; pendingIdx=null; applyScene(p);
+    },240);
+  }
+  function applyScene(i){
+    sceneShown=true; copy.classList.remove("leaving");
     idx=Math.max(0,Math.min(SCENES.length-1,i));
     var s=SCENES[idx];
     elapsedBefore=0; startedAt=performance.now();   /* manual moves reset the clock */
@@ -809,12 +848,14 @@
     copy.classList.remove("in"); void copy.offsetWidth; copy.classList.add("in");
 
     painting.style.filter=s.filter;
-    inner.style.transform="scale("+s.zoom+") translateY("+(s.ty||0)+"%)";
-    bulbTarget=s.bulbs||0; if(reduced) bulbAmt=bulbTarget;
-    $("gatherGlow").style.opacity=s.gather||0;
-    $("glowHer").style.opacity=s.glowHer;
-    $("glowHim").style.opacity=s.glowHim;
-    $("staticCv").style.opacity=s.static;
+    zoomTarget=s.zoom; tyTarget=s.ty||0;
+    bulbTarget=s.bulbs||0; gatherTarget=s.gather||0;
+    glowHerTarget=s.glowHer; glowHimTarget=s.glowHim;
+    staticTarget=s.static; threadTarget=s.thread;
+    if(reduced){
+      curZoom=zoomTarget; curTy=tyTarget; bulbAmt=bulbTarget; gatherCur=gatherTarget;
+      glowHerCur=glowHerTarget; glowHimCur=glowHimTarget; staticAmt=staticTarget; threadAmt=threadTarget;
+    }
     thread.style.opacity=s.thread; halo.style.opacity=s.thread*.55;
     thread.setAttribute("stroke-dasharray", s.dash);
     halo.setAttribute("stroke-dasharray", s.dash);
@@ -825,7 +866,8 @@
     fromFreq=curFreq; toFreq=s.freq; freqT0=performance.now();
     needle.style.left=freqToPct(s.freq)+"%";
     knob.style.transform="rotate("+((s.freq-87.5)*11-60)+"deg)";
-    waveAmp=s.wave; staticAmt=s.static; beadAmt=s.beads;
+    waveTarget=s.wave; beadTarget=s.beads;
+    if(reduced){ waveAmp=waveTarget; beadAmt=beadTarget; }
 
     dotBtns.forEach(function(b,i){
       b.className = i===idx ? "on" : (i<idx ? "done" : "");
@@ -833,6 +875,15 @@
     });
     $("prevBtn").disabled = idx===0;
     $("nextBtn").disabled = idx===SCENES.length-1;
+    sceneDirty=true;
+    if(introActive){
+      /* settled and correct behind the prologue, so the reveal never jumps */
+      curPts=s.pts.map(function(q){return q.slice()}); toPts=null;
+      curZoom=zoomTarget; curTy=tyTarget; curFreq=toFreq; freqT0=0;
+      waveAmp=waveTarget; staticAmt=staticTarget; beadAmt=beadTarget; threadAmt=threadTarget;
+      bulbAmt=bulbTarget; gatherCur=gatherTarget;
+      glowHerCur=glowHerTarget; glowHimCur=glowHimTarget;
+    }
     pluck(s.noteHz,.17);
   }
   $("nextBtn").addEventListener("click",function(){ go(idx+1); });
@@ -881,105 +932,259 @@
     if(starBtn) starBtn.querySelector("span").textContent="سيبي نجمة كمان";
   }
 
-  /* ---------- static, waveform, pulse, clock ---------- */
-  var sctx=$("staticCv").getContext("2d"), lastStatic=0;
-  function drawStatic(now){
-    if(staticAmt<=.01 || now-lastStatic<95) return;
-    lastStatic=now;
-    var w=400,h=500, img=sctx.createImageData(w,h), d=img.data;
-    for(var i=0;i<d.length;i+=4){
-      var v=Math.random();
-      var on=v>.90;
-      d[i]=205; d[i+1]=218; d[i+2]=255; d[i+3]=on?165:0;
+  /* ---------- الحركة الحية: هوا ونجوم وخيط بيتنفس، كله بانسياب واحد ----------
+     One clock, delta-time damping for every value (same feel at 60 or 120Hz),
+     pre-rendered static tiles, a mathematically sampled thread (no SVG layout
+     reads), and nothing at all drawn behind the opening prologue. */
+  function damp(cur,target,dt,tau){ return cur+(target-cur)*(1-Math.exp(-dt/tau)); }
+  function smoother(t){ t=Math.max(0,Math.min(1,t)); return t*t*t*(t*(t*6-15)+10); }
+  function easeOut(t){ return 1-Math.pow(1-Math.max(0,Math.min(1,t)),5); }
+
+  /* radio static: five tiles made once, cycled — never regenerated mid-scene */
+  var sctx=staticEl.getContext("2d"), lastStatic=0, staticTile=0, staticTiles=[];
+  for(var ti=0; ti<5; ti++){
+    var tc=document.createElement("canvas"); tc.width=200; tc.height=250;
+    var tctx=tc.getContext("2d"), timg=tctx.createImageData(200,250), td=timg.data;
+    for(var tj=0; tj<td.length; tj+=4){
+      td[tj]=205; td[tj+1]=218; td[tj+2]=255; td[tj+3]=Math.random()>.90?165:0;
     }
-    sctx.putImageData(img,0,0);
+    tctx.putImageData(timg,0,0); staticTiles.push(tc);
   }
-  var wctx=$("wave").getContext("2d");
-  function drawWave(now){
+  function drawStatic(now){
+    if(staticAmt<=.012 || now-lastStatic<130) return;
+    lastStatic=now; staticTile=(staticTile+1)%staticTiles.length;
+    sctx.clearRect(0,0,400,500);
+    sctx.drawImage(staticTiles[staticTile],0,0,400,500);
+  }
+
+  /* waveform: each bar glides to its value, noise is a continuous wave, not dice */
+  var wctx=$("wave").getContext("2d"), waveVals=[], waveGrad=null;
+  for(var wi=0; wi<34; wi++) waveVals.push(0);
+  function drawWave(now,dt){
+    if(window.innerWidth<=900) return;               /* hidden there — don't draw it */
     var w=300,h=88; wctx.clearRect(0,0,w,h);
-    var bars=34, bw=w/bars;
+    if(!waveGrad){
+      waveGrad=wctx.createLinearGradient(0,4,0,h-4);
+      waveGrad.addColorStop(0,"rgba(127,212,196,.95)");
+      waveGrad.addColorStop(.5,"rgba(255,215,154,.95)");
+      waveGrad.addColorStop(1,"rgba(233,160,90,.9)");
+    }
+    wctx.fillStyle=waveGrad;
+    var bars=34, bw=w/bars, t=now/1000;
     for(var i=0;i<bars;i++){
-      var t=now/1000;
       var voice=Math.abs(Math.sin(t*2.1+i*.55)*Math.sin(t*.7+i*.13));
-      var noise=staticAmt*Math.random();
-      var a=Math.min(1,(voice*(1-staticAmt)+noise*1.15))*waveAmp;
-      var bh=6+a*(h-14);
-      var grad=wctx.createLinearGradient(0,h/2-bh/2,0,h/2+bh/2);
-      grad.addColorStop(0,"rgba(127,212,196,.95)");
-      grad.addColorStop(.5,"rgba(255,215,154,.95)");
-      grad.addColorStop(1,"rgba(233,160,90,.9)");
-      wctx.fillStyle=grad;
+      var noise=.5+.5*Math.sin(t*9.3+i*2.71)*Math.sin(t*3.7-i*1.31);
+      var a=Math.min(1,(voice*(1-staticAmt)+staticAmt*noise*1.15))*waveAmp;
+      waveVals[i]=damp(waveVals[i],a,dt,95);
+      var bh=6+waveVals[i]*(h-14);
       wctx.beginPath();
       wctx.roundRect(i*bw+2, h/2-bh/2, bw-4.5, bh, 4);
       wctx.fill();
     }
   }
 
-  function ease(t){ return t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2; }
+  /* the thread, sampled in maths instead of asked of the SVG every frame */
+  function sampleThread(p){
+    var pts=[], i, j;
+    for(i=0;i<p.length-1;i++){
+      var p0=p[Math.max(0,i-1)], p1=p[i], p2=p[i+1], p3=p[Math.min(p.length-1,i+2)];
+      for(j=0;j<8;j++){
+        var t=j/8, t2=t*t, t3=t2*t;
+        pts.push([
+          .5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          .5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)
+        ]);
+      }
+    }
+    pts.push(p[p.length-1].slice());
+    var lens=[0];
+    for(i=1;i<pts.length;i++)
+      lens.push(lens[i-1]+Math.hypot(pts[i][0]-pts[i-1][0], pts[i][1]-pts[i-1][1]));
+    return {pts:pts, lens:lens, total:lens[lens.length-1]||1};
+  }
+  function pointOn(sm,u){
+    var target=Math.max(0,Math.min(1,u))*sm.total, lo=0, hi=sm.lens.length-1;
+    while(lo<hi-1){ var mid=(lo+hi)>>1; if(sm.lens[mid]<=target) lo=mid; else hi=mid; }
+    var seg=(sm.lens[hi]-sm.lens[lo])||1, k=(target-sm.lens[lo])/seg;
+    return { x:sm.pts[lo][0]+(sm.pts[hi][0]-sm.pts[lo][0])*k,
+             y:sm.pts[lo][1]+(sm.pts[hi][1]-sm.pts[lo][1])*k };
+  }
+
+  /* هوا الليلة — stars that twinkle on their own clocks, warm dust drifting
+     up off the rooftops, and, rarely, one shooting star while the thread holds */
+  var actxAir=$("airCv").getContext("2d"), airStars=[], airMotes=[];
+  (function(){
+    var seed=7;
+    function rnd(){ seed=(seed*16807)%2147483647; return seed/2147483647; }
+    for(var i=0;i<48;i++) airStars.push({
+      x:36+rnd()*728, y:24+Math.pow(rnd(),1.35)*500,
+      r:.8+rnd()*1.5, ph:rnd()*6.28, sp:.5+rnd()*1.1, cool:rnd()<.28, big:rnd()<.16 });
+    for(var j=0;j<30;j++) airMotes.push({
+      x:rnd()*800, y:180+rnd()*800, r:.9+rnd()*1.9,
+      vx:3+rnd()*8, vy:-(3.5+rnd()*6.5), ph:rnd()*6.28, warm:rnd()<.72 });
+  })();
+  function drawAir(now,dt){
+    var c=actxAir; c.clearRect(0,0,800,1000);
+    var clarity=1-staticAmt*.68;                     /* الوشوشة بتطفي السما شوية */
+    airStars.forEach(function(st){
+      var tw=reduced?.7:.3+.7*(.5+.5*Math.sin(now/1000*st.sp+st.ph));
+      var a=clarity*tw;
+      if(a<=.02) return;
+      c.globalAlpha=a*.20; c.fillStyle=st.cool?"#c9dcff":"#ffe3ae";
+      c.beginPath(); c.arc(st.x,st.y,st.r*3.4,0,6.29); c.fill();
+      c.globalAlpha=a*.92; c.fillStyle=st.cool?"#e2ecff":"#fff3da";
+      c.beginPath(); c.arc(st.x,st.y,st.r,0,6.29); c.fill();
+      if(st.big && tw>.72){                          /* a brief four-point sparkle */
+        var L=st.r*6*(tw-.72)/.28;
+        c.globalAlpha=a*.55; c.strokeStyle="#fff0d2"; c.lineWidth=1.1; c.lineCap="round";
+        c.beginPath();
+        c.moveTo(st.x-L,st.y); c.lineTo(st.x+L,st.y);
+        c.moveTo(st.x,st.y-L); c.lineTo(st.x,st.y+L);
+        c.stroke();
+      }
+    });
+    if(!reduced){
+      var secs=dt/1000, gust=.75+.35*Math.sin(now/6800)+.15*Math.sin(now/2300+1.7);
+      airMotes.forEach(function(m){
+        m.x+=m.vx*gust*secs; m.y+=m.vy*secs;
+        if(m.x>820) m.x=-20; if(m.y<120){ m.y=990; m.x=Math.random()*800; }
+        var x=m.x+Math.sin(now/2100+m.ph)*9, y=m.y+Math.cos(now/2600+m.ph)*6;
+        var a=(.10+.20*(.5+.5*Math.sin(now/1600+m.ph*2)))*clarity;
+        c.globalAlpha=a*.32; c.fillStyle=m.warm?"#ffd79a":"#a9e8da";
+        c.beginPath(); c.arc(x,y,m.r*3,0,6.29); c.fill();
+        c.globalAlpha=a;
+        c.beginPath(); c.arc(x,y,m.r,0,6.29); c.fill();
+      });
+      /* شهاب نادر — مرة كل شوية طويلة، ووقت ما الخيط ماسك بس */
+      var cycle=19000, ph=(now+7000)%cycle;
+      if(threadAmt>.72 && ph<1600){
+        var n=Math.floor((now+7000)/cycle);
+        var r1=Math.abs(Math.sin(n*127.1)*43758.5)%1, r2=Math.abs(Math.sin(n*311.7)*12543.2)%1;
+        var k=ph/1600, e=1-Math.pow(1-k,2.2);
+        var sx=640-r1*180, sy=70+r2*110, ex=sx-300-r2*120, ey=sy+150+r1*60;
+        var hx=sx+(ex-sx)*e, hy=sy+(ey-sy)*e;
+        var tail=Math.sin(Math.PI*Math.min(1,k*1.15));
+        var tx=hx-(ex-sx)*.20*tail, ty=hy-(ey-sy)*.20*tail;
+        var g=c.createLinearGradient(tx,ty,hx,hy);
+        g.addColorStop(0,"rgba(255,240,210,0)");
+        g.addColorStop(1,"rgba(255,240,210,"+(.85*tail*clarity)+")");
+        c.globalAlpha=1; c.strokeStyle=g; c.lineWidth=2.2; c.lineCap="round";
+        c.beginPath(); c.moveTo(tx,ty); c.lineTo(hx,hy); c.stroke();
+        c.globalAlpha=tail*clarity; c.fillStyle="#fff6e2";
+        c.beginPath(); c.arc(hx,hy,2.6,0,6.29); c.fill();
+      }
+    }
+    c.globalAlpha=1;
+  }
+
+  var lastFrame=performance.now(), lastFreqText="";
   function frame(now){
-    /* thread morph */
+    var dt=Math.min(50,Math.max(1,now-lastFrame)); lastFrame=now;
+    if(introActive && !sceneDirty){ requestAnimationFrame(frame); return; }  /* الدخلة لوحدها على الشاشة */
+    sceneDirty=false;
+
+    /* every scene value glides; none of them ever jumps */
+    waveAmp=damp(waveAmp,waveTarget,dt,650);
+    staticAmt=damp(staticAmt,staticTarget,dt,700);
+    beadAmt=damp(beadAmt,beadTarget,dt,800);
+    threadAmt=damp(threadAmt,threadTarget,dt,700);
+    curZoom=damp(curZoom,zoomTarget,dt,780);
+    curTy=damp(curTy,tyTarget,dt,780);
+    glowHerCur=damp(glowHerCur,glowHerTarget,dt,650);
+    glowHimCur=damp(glowHimCur,glowHimTarget,dt,650);
+    gatherCur=damp(gatherCur,gatherTarget,dt,750);
+    bulbAmt=damp(bulbAmt,bulbTarget,dt,700);
+
+    /* اللوحة بتتنفس: زوم بطيء جداً وانجراف على قد النفس، من غير ما تسرق العين من الكلام */
+    if(reduced){
+      inner.style.transform="scale("+curZoom+") translateY("+curTy+"%)";
+    }else{
+      var breath=Math.sin(now/5200)*.006+Math.sin(now/9100+1.3)*.003;
+      var panX=Math.sin(now/7800)*.34, panY=Math.cos(now/6400)*.24;
+      inner.style.transform="scale("+(curZoom+breath)+") translate("+panX+"%,"+(curTy+panY)+"%)";
+    }
+    /* الشبابيك والقعدة بينبضوا نور على مهلهم، كل واحد على نفسه */
+    glowHerEl.style.opacity=Math.min(1,glowHerCur*(reduced?1:.92+.08*Math.sin(now/1700)));
+    glowHimEl.style.opacity=Math.min(1,glowHimCur*(reduced?1:.92+.08*Math.sin(now/1950+2.1)));
+    gatherEl.style.opacity=gatherCur*(reduced?1:.90+.10*Math.sin(now/1450+.6));
+    staticEl.style.opacity=staticAmt;
+
+    /* thread morph — long, soft at both ends */
     if(toPts){
-      var k=reduced?1:Math.min(1,(now-morphT0)/1700), e=ease(k);
+      var k=reduced?1:Math.min(1,(now-morphT0)/2150), e=smoother(k);
       curPts=fromPts.map(function(p,i){
         return [ p[0]+(toPts[i][0]-p[0])*e, p[1]+(toPts[i][1]-p[1])*e ];
       });
       if(k>=1) toPts=null;
     }
-    /* a living thread: it never sits perfectly still */
+    /* a living thread: one gust of wind travels along it, ends stay anchored */
+    var gust=reduced?0:Math.max(.45,Math.min(1.2,.78+.28*Math.sin(now/6800)+.14*Math.sin(now/2300+1.7)));
     var live=curPts.map(function(p,i){
       if(reduced || i===0 || i===12) return p;
-      return [ p[0]+Math.sin(now/1500+i*1.3)*3.2, p[1]+Math.cos(now/1250+i*1.1)*4.2 ];
+      var env=Math.sin(Math.PI*i/12);
+      return [
+        p[0]+(Math.sin(now/1600-i*.72)*3.4*gust+Math.sin(now/4300+i*.35)*1.6)*env,
+        p[1]+(Math.cos(now/1350-i*.64)*4.6*gust+Math.sin(now/5200-i*.28)*2.2-Math.sin(now/3400)*3)*env
+      ];
     });
     var d=smoothPath(live);
     thread.setAttribute("d",d); halo.setAttribute("d",d);
+    var sm=sampleThread(live);
 
-    var len=thread.getTotalLength();
-    var pt=thread.getPointAtLength(((now/5200)%1)*len);
+    /* نبضة نور بتمشي الخيط وتخفت عند الطرفين، وكلمات صغيرة رايحة جاية على مهلها */
+    var pu=reduced?.5:(now/6800)%1, penv=Math.pow(Math.sin(Math.PI*pu),.65);
+    var pt=pointOn(sm,pu);
     pulse.setAttribute("cx",pt.x); pulse.setAttribute("cy",pt.y);
     pulseHalo.setAttribute("cx",pt.x); pulseHalo.setAttribute("cy",pt.y);
-    var po=SCENES[idx].thread;
-    pulse.setAttribute("opacity",po); pulseHalo.setAttribute("opacity",po*.4);
+    pulseHalo.setAttribute("r",19+(reduced?0:Math.sin(now/720)*3.5));
+    pulse.setAttribute("opacity",threadAmt*penv);
+    pulseHalo.setAttribute("opacity",threadAmt*penv*.75);
     beadEls.forEach(function(b){
-      var bp=thread.getPointAtLength(b.t*len);
+      var u=reduced?b.t:((b.t+b.dir*now/38000)%1+1)%1;
+      var bp=pointOn(sm,u);
       b.el.setAttribute("cx",bp.x); b.el.setAttribute("cy",bp.y);
-      b.el.setAttribute("opacity", beadAmt*(.55+.45*Math.sin(now/700+b.ph)));
+      b.el.setAttribute("r",b.r0*(reduced?1:.88+.18*Math.sin(now/1100+b.ph)));
+      b.el.setAttribute("opacity",
+        beadAmt*Math.pow(Math.sin(Math.PI*u),.5)*(.62+.38*Math.sin(now/1150+b.ph)));
     });
 
-    /* the rooftop lamps breathe in and out with their chapter */
-    if(!reduced) bulbAmt += (bulbTarget-bulbAmt)*.03;
+    /* the rooftop lamps swing like real hanging lamps in the same gust */
     bulbEls.forEach(function(b){
       if(bulbAmt<.01){ b.wire.setAttribute("opacity",0); b.halo.setAttribute("opacity",0);
         b.lamp.setAttribute("opacity",0); b.core.setAttribute("opacity",0); return; }
-      var bp=thread.getPointAtLength(b.t*len);
-      var sway=reduced?0:Math.sin(now/1400+b.ph)*2.4;
-      var lx=bp.x+sway, ly=bp.y+b.drop;
-      var tw=.78+.22*Math.sin(now/620+b.ph*2.2);
+      var bp=pointOn(sm,b.t);
+      var sway=reduced?0:Math.sin(now/1500+b.ph)*3.4*gust+Math.sin(now/640+b.ph*2)*.7;
+      var lx=bp.x+sway, ly=bp.y+b.drop-sway*sway/(2*b.drop);
+      var tw=.80+.20*Math.sin(now/920+b.ph*2.2);
       b.wire.setAttribute("x1",bp.x); b.wire.setAttribute("y1",bp.y);
       b.wire.setAttribute("x2",lx);   b.wire.setAttribute("y2",ly-4);
       b.wire.setAttribute("opacity",bulbAmt*.8);
       [b.halo,b.lamp,b.core].forEach(function(c){ c.setAttribute("cx",lx); c.setAttribute("cy",ly); });
-      b.halo.setAttribute("opacity",bulbAmt*.42*tw);
+      b.halo.setAttribute("opacity",bulbAmt*.75*tw);
       b.lamp.setAttribute("opacity",bulbAmt*tw);
       b.core.setAttribute("opacity",bulbAmt);
     });
 
-    /* frequency readout hunts, then settles */
-    var fk=Math.min(1,(now-freqT0)/1600);
-    curFreq=fromFreq+(toFreq-fromFreq)*ease(fk);
-    freqNum.textContent=(curFreq+(fk<1?(Math.random()-.5)*.35:0)).toFixed(1);
+    /* frequency readout hunts, then settles with the needle */
+    var fk=Math.min(1,(now-freqT0)/1900);
+    curFreq=fromFreq+(toFreq-fromFreq)*easeOut(fk);
+    var hunt=fk<1 ? (Math.sin(now/47)*.13+Math.sin(now/19)*.05)*(1-fk)*
+                     Math.min(1,Math.abs(toFreq-fromFreq)/3+.25) : 0;
+    var ftext=(curFreq+hunt).toFixed(1);
+    if(ftext!==lastFreqText){ freqNum.textContent=ftext; lastFreqText=ftext; }
 
-    drawStatic(now); drawWave(now);
+    drawAir(now,dt); drawStatic(now); drawWave(now,dt);
 
-    /* clock — held still while the opening threads are still speaking */
+    /* clock — the reading times are exactly what they were */
     var s=SCENES[idx];
     if(introActive){
-      timerBar.style.width="0%";
+      timerBar.style.transform="scaleX(0)";
     }else if(s.dur>0){
       var el=elapsedBefore+(paused?0:now-startedAt);
-      timerBar.style.width=Math.min(100,el/s.dur*100)+"%";
-      if(!paused && el>=s.dur && idx<SCENES.length-1) go(idx+1);
+      timerBar.style.transform="scaleX("+Math.min(1,el/s.dur)+")";
+      if(!paused && pendingIdx===null && el>=s.dur && idx<SCENES.length-1) go(idx+1);
     }else{
-      timerBar.style.width="100%";
+      timerBar.style.transform="scaleX(1)";
     }
     requestAnimationFrame(frame);
   }
@@ -1004,20 +1209,32 @@
   ];
   function proClamp(v){ return Math.max(0,Math.min(1,v)); }
   function proSmooth(a,b,x){ var k=proClamp((x-a)/(b-a)); return k*k*(3-2*k); }
+  /* monotone cubic through the story's keys: velocity carries across every
+     key instead of dying at it, and it never overshoots a plateau or a meeting */
   function proKeys(t,ks){
+    var n=ks.length, i;
     if(t<=ks[0][0]) return ks[0][1];
-    for(var i=1;i<ks.length;i++){
-      if(t<=ks[i][0]){
-        var k=proSmooth(ks[i-1][0],ks[i][0],t);
-        return ks[i-1][1]+(ks[i][1]-ks[i-1][1])*k;
+    if(t>=ks[n-1][0]) return ks[n-1][1];
+    var d=[], m=new Array(n);
+    for(i=0;i<n-1;i++) d[i]=(ks[i+1][1]-ks[i][1])/(ks[i+1][0]-ks[i][0]);
+    m[0]=d[0]; m[n-1]=d[n-2];
+    for(i=1;i<n-1;i++){
+      if(d[i-1]*d[i]<=0) m[i]=0;
+      else{
+        var h0=ks[i][0]-ks[i-1][0], h1=ks[i+1][0]-ks[i][0];
+        var w1=2*h1+h0, w2=h1+2*h0;
+        m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]);
       }
     }
-    return ks[ks.length-1][1];
+    i=1; while(t>ks[i][0]) i++;
+    var h=ks[i][0]-ks[i-1][0], u=(t-ks[i-1][0])/h, u2=u*u, u3=u2*u;
+    return (2*u3-3*u2+1)*ks[i-1][1] + (u3-2*u2+u)*h*m[i-1]
+         + (-2*u3+3*u2)*ks[i][1]     + (u3-u2)*h*m[i];
   }
   function proRnd(n){ var x=Math.sin(n*127.1+311.7)*43758.5453; return x-Math.floor(x); }
 
   function proResize(){
-    var dpr=Math.min(2,window.devicePixelRatio||1);
+    var dpr=Math.min(1.75,window.devicePixelRatio||1);   /* soft light needs no more, and it keeps 60fps honest */
     proCv.width=window.innerWidth*dpr; proCv.height=window.innerHeight*dpr;
     pc.setTransform(dpr,0,0,dpr,0,0);
   }
@@ -1064,6 +1281,8 @@
       dim:proKeys(t,[[0,0],[11.9,0],[13.2,.44],[16,.37],[19,.17],[21.9,0],[27,0]])
     };
     PG.midY=(PG.H.y+PG.M.y)/2;
+    PG.gust=Math.max(.5,Math.min(1.2,.8+.26*Math.sin(proNow/6400)+.14*Math.sin(proNow/2400+1.7)));
+    PG.arc+=Math.sin(proNow/3000)*4.5*scale*PG.weave;   /* القوس نفسه بيتنفس */
   }
 
   function proPoint(u,i){
@@ -1072,18 +1291,28 @@
     var y=PG.H.y+(PG.M.y-PG.H.y)*u - PG.arc*s;
     y += i*8.5*sc*s;                                                        /* the fan of threads */
     y += Math.sin(u*12.57+i*1.15-proNow*.00055)*(i?3.4:1.3)*sc*s*PG.weave; /* braiding, alive */
-    y += Math.sin(proNow*.045+u*34+i)*2.6*sc*s*PG.strain;                  /* stretched to breaking */
+    y += Math.sin(proNow/1500-u*5.2+i*.6)*2.9*sc*s*PG.gust;                /* one gust, travelling the threads */
+    y += (Math.sin(proNow*.016+u*26+i*1.7)*2.1+Math.sin(proNow*.007-u*12)*1.2)*sc*s*PG.strain; /* stretched, shimmering */
     x += Math.sin(proNow/2100+u*4+i)*2*sc*s;
     return {x:x,y:y};
   }
 
+  var glowSprites={};
   function proGlow(x,y,r,rgb,a){
     if(a<=.01||r<=0) return;
-    var g=pc.createRadialGradient(x,y,0,x,y,r);
-    g.addColorStop(0,"rgba("+rgb+","+a+")");
-    g.addColorStop(.45,"rgba("+rgb+","+(a*.38)+")");
-    g.addColorStop(1,"rgba("+rgb+",0)");
-    pc.fillStyle=g; pc.beginPath(); pc.arc(x,y,r,0,6.29); pc.fill();
+    var sp=glowSprites[rgb];
+    if(!sp){
+      sp=document.createElement("canvas"); sp.width=sp.height=160;
+      var g=sp.getContext("2d"), gr=g.createRadialGradient(80,80,0,80,80,80);
+      gr.addColorStop(0,"rgba("+rgb+",1)");
+      gr.addColorStop(.45,"rgba("+rgb+",.38)");
+      gr.addColorStop(1,"rgba("+rgb+",0)");
+      g.fillStyle=gr; g.fillRect(0,0,160,160);
+      glowSprites[rgb]=sp;
+    }
+    pc.globalAlpha=Math.min(1,a);
+    pc.drawImage(sp,x-r,y-r,r*2,r*2);
+    pc.globalAlpha=1;
   }
   function proStroke(pts,style,width,a){
     if(pts.length<2||a<=.01) return;
@@ -1107,6 +1336,8 @@
         var curl=tf*5.2+i*1.3+(side<0?0:3.1)+proNow/2600;
         pt.x += Math.cos(curl)*11*sc*loose*tf;           /* the end still remembers curling */
         pt.y += Math.sin(curl)*9*sc*loose*tf;
+        pt.x += Math.sin(proNow/1800+i*1.2+side*2)*6.5*sc*loose*tf*PG.gust;  /* والهوا بيحرّكه */
+        pt.y += Math.cos(proNow/2300+i+side)*3.5*sc*loose*tf;
       }
       pts.push(pt);
     }
@@ -1185,13 +1416,21 @@
     var drift=proKeys(t,[[0,0],[11.9,4],[16,26],[21.9,38],[27,42]]);
     for(j=0;j<110;j++){
       var sx=((proRnd(j)*w+drift*(.4+proRnd(j+300)))%w+w)%w, sy=proRnd(j+140)*h*.92;
-      var tw=.35+.65*Math.abs(Math.sin(proNow/1400+j*1.7));
+      var tw=.3+.7*(.5+.5*Math.sin(proNow/1150+j*1.7));
       pc.globalAlpha=(.16+proRnd(j+70)*.55)*tw;
       pc.fillStyle=j%5?"#ffeeda":"#c9dcff";
       pc.beginPath(); pc.arc(sx,sy,proRnd(j+210)*1.3+.4,0,6.29); pc.fill();
     }
     pc.globalAlpha=1;
     if(PG.dim>0){ pc.fillStyle="rgba(3,4,12,"+PG.dim+")"; pc.fillRect(0,0,w,h); }
+
+    /* غبار نور بيعدّي على مهله طول الحكاية، ويخفت مع الضلمة ويرجع مع النور */
+    for(j=0;j<26;j++){
+      var mx=(((proRnd(j+900)*w+proNow/1000*(4+proRnd(j+960)*8))%w)+w)%w;
+      var my=h*(.18+proRnd(j+1020)*.66)+Math.sin(proNow/2100+j*2.3)*17*sc;
+      var ma=(.05+.15*(.5+.5*Math.sin(proNow/1500+j*1.9)))*(1-PG.dim*.8);
+      proGlow(mx,my,(7+proRnd(j+1080)*9)*sc,j%4?"255,215,154":"150,230,210",ma);
+    }
 
     /* the warmth that comes back at the end */
     var warm=proSmooth(21.9,24.5,t);
@@ -1214,11 +1453,12 @@
     var flow=Math.max(proSmooth(5.8,6.6,t)*(1-proSmooth(10.6,11.4,t)), proSmooth(22.2,23.2,t));
     if(flow>.01){
       for(j=0;j<7;j++){
-        var dir=j%2?1:-1, u=((proNow/4600+j/7)%1+1)%1;
+        var dir=j%2?1:-1, u=((proNow/6400+j/7)%1+1)%1;
         if(dir<0) u=1-u;
+        var env=Math.pow(Math.sin(Math.PI*u),.6);
         var q=proPoint(.04+u*.92,0), warmB=u<.5;
-        proGlow(q.x,q.y,22*sc,warmB?"255,200,125":"140,230,210",flow*.8);
-        pc.globalAlpha=flow; pc.fillStyle="#fff6e2";
+        proGlow(q.x,q.y,22*sc,warmB?"255,200,125":"140,230,210",flow*.8*env);
+        pc.globalAlpha=flow*env; pc.fillStyle="#fff6e2";
         pc.beginPath(); pc.arc(q.x,q.y,2.6*sc+1,0,6.29); pc.fill(); pc.globalAlpha=1;
       }
     }
@@ -1227,10 +1467,12 @@
     var age=t-11.9;
     if(age>0 && age<1.9){
       var ox=PG.cx, oy=PG.midY-46*sc;
+      var drag=1-Math.exp(-age*2.4);
       for(j=0;j<38;j++){
-        var an=proRnd(j+500)*6.29, sp=(40+proRnd(j+560)*150)*sc;
-        var px=ox+Math.cos(an)*sp*age, py=oy+Math.sin(an)*sp*age*.7+120*sc*age*age;
-        pc.globalAlpha=Math.max(0,1-age/1.9)*(.4+proRnd(j+620)*.6);
+        var an=proRnd(j+500)*6.29, sp=(46+proRnd(j+560)*172)*sc;
+        var px=ox+Math.cos(an)*sp*1.15*drag;
+        var py=oy+Math.sin(an)*sp*.8*drag+98*sc*age*age;
+        pc.globalAlpha=Math.pow(Math.max(0,1-age/1.9),1.5)*(.4+proRnd(j+620)*.6);
         pc.fillStyle=j%3?"#ffd79a":"#a9e8da";
         pc.beginPath(); pc.arc(px,py,proRnd(j+680)*1.8+.6,0,6.29); pc.fill();
       }
@@ -1240,14 +1482,14 @@
     /* each meeting blooms; the second one stays, as a knot */
     [5.8,21.9].forEach(function(at,n){
       var k=t-at; if(k<0||k>2.4) return;
-      var c=proPoint(.5,0), r=(14+k*130)*sc;
-      pc.globalAlpha=Math.max(0,1-k/2.4)*.55;
+      var c=proPoint(.5,0), kk=k/2.4, r=(14+(1-Math.pow(1-kk,3))*300)*sc;
+      pc.globalAlpha=Math.pow(Math.max(0,1-kk),2)*.6;
       pc.strokeStyle=n?"#ffd79a":"#ffe9c0"; pc.lineWidth=1.4;
       pc.beginPath(); pc.arc(c.x,c.y,r,0,6.29); pc.stroke();
-      pc.globalAlpha=Math.max(0,1-k/2.4)*.3;
+      pc.globalAlpha=Math.pow(Math.max(0,1-kk),2)*.34;
       pc.beginPath(); pc.arc(c.x,c.y,r*.62,0,6.29); pc.stroke();
       pc.globalAlpha=1;
-      proGlow(c.x,c.y,90*sc,"255,214,150",Math.max(0,1-k/2.4)*.8);
+      proGlow(c.x,c.y,90*sc,"255,214,150",Math.pow(Math.max(0,1-kk),1.5)*.8);
     });
     var knot=proSmooth(21.9,23.4,t);
     if(knot>0){
@@ -1273,8 +1515,9 @@
     proNow=now; proT=(now-proStart)/1000;
     if(proT>=PRO_END){ endPrologue(); return; }
     proGeom(proT); proDraw(proT);
-    proBar.style.width=Math.min(100,proT/25.3*100)+"%";
-    if(proT>25.3) proEl.style.opacity=String(Math.max(0,1-(proT-25.3)/1.5));
+    proBar.style.transform="scaleX("+Math.min(1,proT/25.3)+")";
+    if(proT>25.3){ var fk=proClamp((proT-25.3)/1.5);
+      proEl.style.opacity=String(1-fk*fk*(3-2*fk)); }
     while(proCueAt<PRO_CUES.length && proT>=PRO_CUES[proCueAt][0]){
       var cue=PRO_CUES[proCueAt]; proCueAt++;
       if(!soundOn || !actx) continue;
@@ -1288,8 +1531,9 @@
   function startPrologue(){
     if(reduced){ proEl.style.display="none"; introActive=false; return; }
     proResize();
-    proEl.style.display="block"; proEl.classList.remove("done"); proEl.style.opacity="1";
-    introActive=true; proCueAt=0; proT=0; proBar.style.width="0%"; setSoundLevel();
+    proEl.style.display="block"; proEl.classList.remove("done");
+    proEl.style.transition="none"; proEl.style.opacity="1";
+    introActive=true; proCueAt=0; proT=0; proBar.style.transform="scaleX(0)"; setSoundLevel();
     proStart=performance.now(); proNow=proStart;
     proGeom(0); proDraw(0);
     if(!proRunning){ proRunning=true; requestAnimationFrame(proFrame); }
@@ -1297,6 +1541,7 @@
   function endPrologue(){
     if(!introActive && !proRunning) return;
     proRunning=false; introActive=false; setSoundLevel();
+    if(proT<25.3){ proEl.style.transition="opacity .7s ease"; void proEl.offsetWidth; }
     proEl.classList.add("done"); proEl.style.opacity="0";
     elapsedBefore=0; startedAt=performance.now();   /* her twenty seconds start now, in full */
     setTimeout(function(){ if(!introActive) proEl.style.display="none"; },800);
