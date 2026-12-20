@@ -93,13 +93,11 @@
     color:var(--amber-bright); margin:0; padding-inline-start:18px; position:relative; max-width:44ch;
   }
   .note::before{content:"✦"; position:absolute; inset-inline-start:-4px; top:2px; font-size:13px; color:var(--amber); font-style:normal}
-  /* مكان كلمة أدهم: مساحة فاضية وهادية، هيكتبها هو بنفسه */
-  .sig-slot{display:none; margin-top:30px; max-width:340px}
+  /* كلمة أدهم ليها، فوق توقيعه */
+  .sig-slot{display:none; margin-top:32px; max-width:430px; padding-top:22px; border-top:1px solid rgba(233,178,107,.22)}
   .sig-slot.show{display:block}
-  .sig-space{display:block; height:38px; border-bottom:1px dashed rgba(233,178,107,.42); position:relative}
-  .sig-space::after{content:"✦"; position:absolute; inset-inline-end:0; bottom:6px; font-size:11px; color:rgba(233,178,107,.6)}
-  .sig-note{margin:9px 0 0; font-size:12.5px; color:var(--ink-faint); letter-spacing:.2px}
-  .sig{font-family:"Aref Ruqaa",serif; font-size:24px; color:var(--ink); margin:8px 0 0}
+  .sig-word{font-family:"Amiri",serif; font-size:21px; line-height:2; color:var(--ink); margin:0; text-wrap:balance}
+  .sig{font-family:"Aref Ruqaa",serif; font-size:24px; color:var(--amber-bright); margin:10px 0 0}
   .actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
   .btn{
     min-height:48px; padding:10px 22px; border-radius:999px; font:inherit; font-size:15px; font-weight:600;
@@ -346,10 +344,8 @@
       <p class="body-text rise" id="bodyText"></p>
       <p class="note rise" id="note"></p>
       <div class="rise">
-        <!-- مكان توقيع أدهم الشخصي: الكلمة نفسها هيكتبها هو، ما اتكتبتش عنه -->
         <div class="sig-slot" id="sigSlot">
-          <span class="sig-space" aria-hidden="true"></span>
-          <p class="sig-note">مكان كلمتي ليكي — هكتبها أنا</p>
+          <p class="sig-word">مش لازم نرجع زي ما كنا، كفاية إن الكلام رجع. خدي وقتك، أنا موجود على مهلي.</p>
           <p class="sig">— أدهم</p>
         </div>
         <div class="actions" id="actions"></div>
